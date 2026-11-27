@@ -1,0 +1,20 @@
+Vivado Simulator v2022.2
+Copyright 1986-1999, 2001-2022 Xilinx, Inc. All Rights Reserved.
+Running: D:/vivado/Vivado/2022.2/bin/unwrapped/win64.o/xelab.exe --incr --debug typical --relax --mt 2 -L xil_defaultlib -L unisims_ver -L unimacro_ver -L secureip --snapshot tb_top_vl53l0x_system_behav xil_defaultlib.tb_top_vl53l0x_system xil_defaultlib.glbl -log elaborate.log 
+Using 2 slave threads.
+Starting static elaboration
+Pass Through NonSizing Optimizer
+Completed static elaboration
+Starting simulation data flow analysis
+Completed simulation data flow analysis
+Time Resolution for simulation is 1ps
+Compiling module xil_defaultlib.i2c_master(I2C_FREQ_HZ=2000000)
+Compiling module xil_defaultlib.vl53l0x_ctrl(BOOT_DELAY_CLKS=200...
+Compiling module xil_defaultlib.bin16_to_bcd
+Compiling module xil_defaultlib.uart_reporter
+Compiling module xil_defaultlib.uart_tx(BAUD_RATE=2000000)
+Compiling module xil_defaultlib.top_vl53l0x_arty_a7(I2C_FREQ_HZ=...
+Compiling module xil_defaultlib.vl53l0x_i2c_slave_model
+Compiling module xil_defaultlib.tb_top_vl53l0x_system
+Compiling module xil_defaultlib.glbl
+Built simulation snapshot tb_top_vl53l0x_system_behav

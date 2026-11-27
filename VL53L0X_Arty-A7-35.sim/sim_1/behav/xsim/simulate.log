@@ -1,0 +1,19 @@
+Time resolution is 1 ps
+=== Starting VL53L0X + Arty A7-35T End-to-End Simulation ===
+Dist: 0120 mm [OK] 
+
+[CHECK 1] Dist=120mm | LED=0111 | RGB=(1,0,0) [Expected LED=0111, RGB=100]
+Dist: 0380 mm [OK] 
+
+Dist: 0380 mm [OK] 
+
+[CHECK 2] Dist=380mm | LED=0011 | RGB=(0,1,0) [Expected LED=0011, RGB=010]
+Dist: 0750 mm [OK] 
+
+Dist: 0750 mm [OK] 
+
+[CHECK 3] Dist=750mm | LED=0001 | RGB=(0,0,1) [Expected LED=0001, RGB=001]
+=============================================================
+Full System Simulation Completed Successfully!
+=============================================================
+$finish called at time : 1265815 ns : File "E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sim_1/new/tb_top_vl53l0x_system.v" Line 114
