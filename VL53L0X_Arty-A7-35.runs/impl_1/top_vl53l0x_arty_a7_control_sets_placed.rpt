@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Fri Nov 27 16:27:13 2026
+| Date         : Mon Dec 14 12:37:36 2026
 | Host         : LeeMinHuan running 64-bit major release  (build 9200)
 | Command      : report_control_sets -verbose -file top_vl53l0x_arty_a7_control_sets_placed.rpt
 | Design       : top_vl53l0x_arty_a7
@@ -23,11 +23,11 @@ Table of Contents
 +----------------------------------------------------------+-------+
 |                          Status                          | Count |
 +----------------------------------------------------------+-------+
-| Total control sets                                       |    24 |
-|    Minimum number of control sets                        |    24 |
+| Total control sets                                       |    40 |
+|    Minimum number of control sets                        |    40 |
 |    Addition due to synthesis replication                 |     0 |
 |    Addition due to physical synthesis replication        |     0 |
-| Unused register locations in slices containing registers |    51 |
+| Unused register locations in slices containing registers |    95 |
 +----------------------------------------------------------+-------+
 * Control sets can be merged at opt_design using control_set_merge or merge_equivalent_drivers
 ** Run report_qor_suggestions for automated merging and remapping suggestions
@@ -39,15 +39,15 @@ Table of Contents
 +--------------------+-------+
 |       Fanout       | Count |
 +--------------------+-------+
-| Total control sets |    24 |
-| >= 0 to < 4        |     1 |
+| Total control sets |    40 |
+| >= 0 to < 4        |     2 |
 | >= 4 to < 6        |     6 |
-| >= 6 to < 8        |     2 |
-| >= 8 to < 10       |     6 |
+| >= 6 to < 8        |     5 |
+| >= 8 to < 10       |     8 |
 | >= 10 to < 12      |     0 |
 | >= 12 to < 14      |     0 |
-| >= 14 to < 16      |     1 |
-| >= 16              |     8 |
+| >= 14 to < 16      |     2 |
+| >= 16              |    17 |
 +--------------------+-------+
 * Control sets can be remapped at either synth_design or opt_design
 
@@ -59,10 +59,10 @@ Table of Contents
 | Clock Enable | Synchronous Set/Reset | Asynchronous Set/Reset | Total Registers | Total Slices |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 | No           | No                    | No                     |               0 |            0 |
-| No           | No                    | Yes                    |              79 |           26 |
+| No           | No                    | Yes                    |             165 |           64 |
 | No           | Yes                   | No                     |               0 |            0 |
 | Yes          | No                    | No                     |               0 |            0 |
-| Yes          | No                    | Yes                    |             270 |           83 |
+| Yes          | No                    | Yes                    |             516 |          180 |
 | Yes          | Yes                   | No                     |               0 |            0 |
 +--------------+-----------------------+------------------------+-----------------+--------------+
 
@@ -73,30 +73,46 @@ Table of Contents
 +----------------+---------------------------------------------+--------------------------------+------------------+----------------+--------------+
 |  Clock Signal  |                Enable Signal                |        Set/Reset Signal        | Slice Load Count | Bel Load Count | Bels / Slice |
 +----------------+---------------------------------------------+--------------------------------+------------------+----------------+--------------+
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/xshut_n_i_1_n_0              | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              1 |         1.00 |
 |  clk_IBUF_BUFG |                                             | rst_sync[1]_i_1_n_0            |                1 |              2 |         2.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/step_idx                     | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              4 |         2.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/range_status_reg             | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              4 |         4.00 |
 |  clk_IBUF_BUFG | u_i2c_master/bit_cnt                        | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              4 |         2.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/range_status_reg[7]_i_1_n_0  | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              5 |         2.50 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/state                        | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              5 |         2.50 |
+|  clk_IBUF_BUFG | u_uart_reporter/char_idx[4]_i_1_n_0         | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              5 |         5.00 |
 |  clk_IBUF_BUFG | u_bin16_to_bcd/bit_idx[4]_i_1_n_0           | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              5 |         5.00 |
-|  clk_IBUF_BUFG | u_uart_reporter/char_idx[4]_i_1_n_0         | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              5 |         2.50 |
-|  clk_IBUF_BUFG | u_uart_reporter/uart_start_i_1_n_0          | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              7 |         2.33 |
-|  clk_IBUF_BUFG | u_uart_tx/data_reg                          | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              7 |         7.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/i2c_tx_data                  | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/read_byte_0[7]_i_1_n_0       | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              8 |         8.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/read_byte_1[7]_i_1_n_0       | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
-|  clk_IBUF_BUFG | u_i2c_master/div_cnt_0                      | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              8 |         2.67 |
-|  clk_IBUF_BUFG | u_i2c_master/rx_data[7]_i_1_n_0             | u_vl53l0x_ctrl/rst_sync_reg[1] |                1 |              8 |         8.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/step_idx[4]_i_1_n_0          | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |              5 |         1.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/E[0]                         | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              5 |         1.67 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/spad_bit_idx                 | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              6 |         3.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/state                        | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |              6 |         1.50 |
+|  clk_IBUF_BUFG | u_uart_reporter/uart_start_i_1_n_0          | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |              7 |         1.75 |
+|  clk_IBUF_BUFG | u_uart_tx/data_reg                          | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              7 |         3.50 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/spads_enabled                | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              7 |         2.33 |
+|  clk_IBUF_BUFG | u_i2c_master/div_cnt                        | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |              8 |         2.00 |
 |  clk_IBUF_BUFG | u_i2c_master/shift_reg                      | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
-|  clk_IBUF_BUFG | u_i2c_master/FSM_onehot_state[14]_i_1_n_0   | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |             15 |         5.00 |
-|  clk_IBUF_BUFG | u_bin16_to_bcd/FSM_onehot_state_reg_n_0_[2] | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |             16 |         4.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/data_valid_i_1_n_0           | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             17 |         3.40 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/ret_state_3                  | u_vl53l0x_ctrl/rst_sync_reg[1] |                9 |             18 |         2.00 |
-|  clk_IBUF_BUFG | u_uart_reporter/oor_latched                 | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             18 |         3.60 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/timeout_cnt_4                | u_vl53l0x_ctrl/rst_sync_reg[1] |                8 |             32 |         4.00 |
-|  clk_IBUF_BUFG | u_vl53l0x_ctrl/timer_cnt                    | u_vl53l0x_ctrl/rst_sync_reg[1] |               13 |             32 |         2.46 |
-|  clk_IBUF_BUFG | u_bin16_to_bcd/shift_reg[31]_i_1_n_0        | u_vl53l0x_ctrl/rst_sync_reg[1] |                9 |             32 |         3.56 |
-|  clk_IBUF_BUFG |                                             | u_vl53l0x_ctrl/rst_sync_reg[1] |               25 |             77 |         3.08 |
+|  clk_IBUF_BUFG | u_i2c_master/rx_data[7]_i_1_n_0             | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/stop_variable                | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |              8 |         2.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/i2c_tx_data[7]_i_1_n_0       | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/read_byte_0                  | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |              8 |         2.67 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/read_byte_1                  | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/spad_is_aperture             | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |              8 |         4.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/tune_idx                     | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             14 |         2.80 |
+|  clk_IBUF_BUFG | u_i2c_master/FSM_onehot_state[14]_i_1_n_0   | u_vl53l0x_ctrl/rst_sync_reg[1] |                7 |             15 |         2.14 |
+|  clk_IBUF_BUFG | u_dist_filter/cal_finish_pending_reg_n_0    | u_vl53l0x_ctrl/rst_sync_reg[1] |                2 |             16 |         8.00 |
+|  clk_IBUF_BUFG | u_dist_filter/cal_finish_pending            | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             16 |         3.20 |
+|  clk_IBUF_BUFG | u_bin16_to_bcd/FSM_onehot_state_reg_n_0_[2] | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |             16 |         5.33 |
+|  clk_IBUF_BUFG | u_dist_filter/s3_valid                      | u_vl53l0x_ctrl/rst_sync_reg[1] |                3 |             17 |         5.67 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/distance_mm[15]_i_1_n_0      | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |             17 |         4.25 |
+|  clk_IBUF_BUFG | u_dist_filter/s2_valid                      | u_vl53l0x_ctrl/rst_sync_reg[1] |                7 |             18 |         2.57 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/raw_data_valid               | u_vl53l0x_ctrl/rst_sync_reg[1] |                7 |             18 |         2.57 |
+|  clk_IBUF_BUFG | u_uart_reporter/oor_latched                 | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | u_dist_filter/cal_sum[18]_i_1_n_0           | u_vl53l0x_ctrl/rst_sync_reg[1] |                4 |             19 |         4.75 |
+|  clk_IBUF_BUFG | u_dist_filter/ema_q3                        | u_vl53l0x_ctrl/rst_sync_reg[1] |                5 |             19 |         3.80 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/ret_state                    | u_vl53l0x_ctrl/rst_sync_reg[1] |               19 |             23 |         1.21 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/timeout_cnt                  | u_vl53l0x_ctrl/rst_sync_reg[1] |                8 |             32 |         4.00 |
+|  clk_IBUF_BUFG | u_vl53l0x_ctrl/timer_cnt_reg[31]_i_1_n_0    | u_vl53l0x_ctrl/rst_sync_reg[1] |               13 |             32 |         2.46 |
+|  clk_IBUF_BUFG | u_dist_filter/hist0[15]_i_1_n_0             | u_vl53l0x_ctrl/rst_sync_reg[1] |               12 |             32 |         2.67 |
+|  clk_IBUF_BUFG | u_bin16_to_bcd/shift_reg[31]_i_1_n_0        | u_vl53l0x_ctrl/rst_sync_reg[1] |                7 |             32 |         4.57 |
+|  clk_IBUF_BUFG | u_dist_filter/s1_valid                      | u_vl53l0x_ctrl/rst_sync_reg[1] |               14 |             35 |         2.50 |
+|  clk_IBUF_BUFG |                                             | u_vl53l0x_ctrl/rst_sync_reg[1] |               63 |            163 |         2.59 |
 +----------------+---------------------------------------------+--------------------------------+------------------+----------------+--------------+
 
 

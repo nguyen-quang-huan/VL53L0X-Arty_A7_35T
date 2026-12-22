@@ -1,19 +1,56 @@
 Time resolution is 1 ps
-=== Starting VL53L0X + Arty A7-35T End-to-End Simulation ===
-Dist: 0120 mm [OK] 
+=== Starting Auto-Calibrated VL53L0X Verification (DEFAULT_OFFSET_MM=0) ===
+Dist: 0050 mm [OK] 
 
-[CHECK 1] Dist=120mm | LED=0111 | RGB=(1,0,0) [Expected LED=0111, RGB=100]
+[PASS] 2.8V I/O mode enabled (0x89 bit0)
+[PASS] ST NVM 0x75/0x76 auto-wrote -20mm (0x0FB0) to reg 0x28
+[PASS] FPGA manual offset is 0 mm (fully sensor-compensated)
+[PASS] Reference SPAD map read, masked & written
+[PASS] VHV reference calibration executed
+[PASS] Phase reference calibration executed
+[PASS] High-Accuracy 200ms budget written (0x059A)
+[PASS] Real stop_variable (0x5A) read & restored
+[PASS] 50mm true target -> sensor auto-outputs exact 50mm
+[PASS] 50mm target: LED=1111, RGB=Red
+[PASS] SPAD bitmask exact match (aperture start=12, count=6)
+Dist: 0050 mm [OK] 
+
+[PASS] Median-3 rejected single-sample spike (500mm)
+Dist: 0050 mm [OK] 
+
+[PASS] Output remained rock-solid at 50mm after spike
 Dist: 0380 mm [OK] 
 
 Dist: 0380 mm [OK] 
 
-[CHECK 2] Dist=380mm | LED=0011 | RGB=(0,1,0) [Expected LED=0011, RGB=010]
-Dist: 0750 mm [OK] 
+[PASS] 380mm target: fast snap, LED=0011, RGB=Green
+Dist: 0380 mm [OK] 
 
 Dist: 0750 mm [OK] 
 
-[CHECK 3] Dist=750mm | LED=0001 | RGB=(0,0,1) [Expected LED=0001, RGB=001]
+[PASS] 750mm target: fast snap, LED=0001, RGB=Blue
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0112 mm [CL] 
+
+Dist: 0100 mm [OK] 
+
+Dist: 0050 mm [OK] 
+
+Dist: 0050 mm [OK] 
+
+[PASS] Optional BTN1 100mm cal (+12mm cover glass) -> exact 50mm
 =============================================================
-Full System Simulation Completed Successfully!
+Verification Summary: 16 PASSED, 0 FAILED
 =============================================================
-$finish called at time : 1265815 ns : File "E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sim_1/new/tb_top_vl53l0x_system.v" Line 114
+$stop called at time : 2757265 ns : File "E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sim_1/new/tb_top_vl53l0x_system.v" Line 203

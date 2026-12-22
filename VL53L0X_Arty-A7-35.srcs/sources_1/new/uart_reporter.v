@@ -12,6 +12,7 @@ module uart_reporter (
     input  wire [19:0] bcd_dist,
     input  wire        out_of_range,
     input  wire        i2c_err,
+    input  wire        cal_active,
 
     output reg         uart_start,
     output reg  [7:0]  uart_data,
@@ -28,6 +29,7 @@ module uart_reporter (
     reg [19:0] bcd_latched;
     reg        oor_latched;
     reg        err_latched;
+    reg        cal_latched;
 
     wire [7:0] ascii_d3 = 8'h30 + {4'd0, bcd_latched[15:12]};
     wire [7:0] ascii_d2 = 8'h30 + {4'd0, bcd_latched[11:8]};
@@ -80,8 +82,8 @@ module uart_reporter (
                 5'd12: current_char = "m";
                 5'd13: current_char = " ";
                 5'd14: current_char = "[";
-                5'd15: current_char = "O";
-                5'd16: current_char = oor_latched ? "R" : "K";
+                5'd15: current_char = cal_latched ? "C" : "O";
+                5'd16: current_char = cal_latched ? "L" : (oor_latched ? "R" : "K");
                 5'd17: current_char = "]";
                 5'd18: current_char = " ";
                 5'd19: current_char = 8'h0D;
@@ -98,6 +100,7 @@ module uart_reporter (
             bcd_latched <= 20'd0;
             oor_latched <= 1'b0;
             err_latched <= 1'b0;
+            cal_latched <= 1'b0;
             uart_start  <= 1'b0;
             uart_data   <= 8'd0;
         end else begin
@@ -109,6 +112,7 @@ module uart_reporter (
                         bcd_latched <= bcd_dist;
                         oor_latched <= out_of_range;
                         err_latched <= i2c_err;
+                        cal_latched <= cal_active;
                         char_idx    <= 5'd0;
                         state       <= ST_SEND;
                     end

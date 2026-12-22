@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2022.2 (win64) Build 3671981 Fri Oct 14 05:00:03 MDT 2022
-| Date         : Fri Nov 27 16:26:37 2026
+| Date         : Mon Dec 14 12:36:54 2026
 | Host         : LeeMinHuan running 64-bit major release  (build 9200)
 | Command      : report_utilization -file top_vl53l0x_arty_a7_utilization_synth.rpt -pb top_vl53l0x_arty_a7_utilization_synth.pb
 | Design       : top_vl53l0x_arty_a7
@@ -31,14 +31,14 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             |  342 |     0 |          0 |     20800 |  1.64 |
-|   LUT as Logic          |  342 |     0 |          0 |     20800 |  1.64 |
+| Slice LUTs*             | 1029 |     0 |          0 |     20800 |  4.95 |
+|   LUT as Logic          | 1029 |     0 |          0 |     20800 |  4.95 |
 |   LUT as Memory         |    0 |     0 |          0 |      9600 |  0.00 |
-| Slice Registers         |  349 |     0 |          0 |     41600 |  0.84 |
-|   Register as Flip Flop |  349 |     0 |          0 |     41600 |  0.84 |
+| Slice Registers         |  681 |     0 |          0 |     41600 |  1.64 |
+|   Register as Flip Flop |  681 |     0 |          0 |     41600 |  1.64 |
 |   Register as Latch     |    0 |     0 |          0 |     41600 |  0.00 |
-| F7 Muxes                |    5 |     0 |          0 |     16300 |  0.03 |
-| F8 Muxes                |    0 |     0 |          0 |      8150 |  0.00 |
+| F7 Muxes                |   23 |     0 |          0 |     16300 |  0.14 |
+| F8 Muxes                |    3 |     0 |          0 |      8150 |  0.04 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -57,7 +57,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 | 0     |            _ |       Reset |            - |
 | 0     |          Yes |           - |            - |
 | 9     |          Yes |           - |          Set |
-| 340   |          Yes |           - |        Reset |
+| 672   |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
 | 0     |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
@@ -92,7 +92,7 @@ Warning! LUT value is adjusted to account for LUT combining.
 +-----------------------------+------+-------+------------+-----------+-------+
 |          Site Type          | Used | Fixed | Prohibited | Available | Util% |
 +-----------------------------+------+-------+------------+-----------+-------+
-| Bonded IOB                  |   16 |     0 |          0 |       210 |  7.62 |
+| Bonded IOB                  |   17 |     0 |          0 |       210 |  8.10 |
 | Bonded IPADs                |    0 |     0 |          0 |         2 |  0.00 |
 | PHY_CONTROL                 |    0 |     0 |          0 |         5 |  0.00 |
 | PHASER_REF                  |    0 |     0 |          0 |         5 |  0.00 |
@@ -148,19 +148,20 @@ Warning! LUT value is adjusted to account for LUT combining.
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDCE     |  340 |        Flop & Latch |
-| LUT6     |  160 |                 LUT |
-| LUT5     |   81 |                 LUT |
-| LUT3     |   71 |                 LUT |
-| LUT2     |   70 |                 LUT |
-| LUT4     |   60 |                 LUT |
-| CARRY4   |   23 |          CarryLogic |
+| FDCE     |  672 |        Flop & Latch |
+| LUT6     |  465 |                 LUT |
+| LUT4     |  266 |                 LUT |
+| LUT2     |  228 |                 LUT |
+| LUT5     |  189 |                 LUT |
+| LUT3     |  188 |                 LUT |
+| CARRY4   |   91 |          CarryLogic |
+| MUXF7    |   23 |               MuxFx |
+| LUT1     |   23 |                 LUT |
 | OBUF     |    9 |                  IO |
 | FDPE     |    9 |        Flop & Latch |
-| IBUF     |    7 |                  IO |
-| MUXF7    |    5 |               MuxFx |
+| IBUF     |    8 |                  IO |
+| MUXF8    |    3 |               MuxFx |
 | OBUFT    |    2 |                  IO |
-| LUT1     |    1 |                 LUT |
 | BUFG     |    1 |               Clock |
 +----------+------+---------------------+
 

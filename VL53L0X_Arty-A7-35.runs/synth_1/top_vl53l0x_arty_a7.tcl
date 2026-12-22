@@ -70,7 +70,6 @@ proc create_report { reportName command } {
   }
 }
 OPTRACE "synth_1" START { ROLLUP_AUTO }
-set_msg_config -id {Common 17-41} -limit 10000000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a35ticsg324-1L
 
@@ -89,6 +88,7 @@ OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_verilog -library xil_defaultlib {
   E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sources_1/new/bin16_to_bcd.v
+  E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sources_1/new/dist_filter.v
   E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sources_1/new/i2c_master.v
   E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sources_1/new/uart_reporter.v
   E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/sources_1/new/uart_tx.v
@@ -108,6 +108,8 @@ read_xdc E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/constrs_1/new/arty_a
 set_property used_in_implementation false [get_files E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/constrs_1/new/arty_a7_35t.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental E:/ttcs/VL53L0X_Arty-A7-35/VL53L0X_Arty-A7-35.srcs/utils_1/imports/synth_1/top_vl53l0x_arty_a7.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
